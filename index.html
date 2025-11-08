@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" /> 
+  <title>Claro Colombia — Conectividad y Soluciones</title>
+  <style>
+    :root{
+      --primary:#e10600;
+      --bg:#f9fafb;
+      --dark:#111827;
+      --muted:#6b7280;
+      --radius:16px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{margin:0;background:var(--bg);color:var(--dark);}
+    header{position:sticky;top:0;background:white;box-shadow:0 2px 10px rgba(0,0,0,0.05);z-index:10;}
+    .navbar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+    .logo{display:flex;align-items:center;gap:10px;}
+    .logo span{font-weight:700;font-size:20px;color:var(--primary)}
+    nav a{text-decoration:none;color:var(--dark);font-weight:600;margin:0 12px;transition:color .3s}
+    nav a:hover{color:var(--primary)}
+
+    .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1200px;margin:60px auto;padding:0 24px;gap:40px;}
+    .hero img{width:100%;border-radius:var(--radius);box-shadow:0 10px 20px rgba(0,0,0,0.1);}
+    .hero h1{font-size:42px;margin:0 0 12px;}
+    .hero p{color:var(--muted);margin-bottom:24px;font-size:17px;}
+    .cta{background:var(--primary);color:white;padding:14px 28px;border:none;border-radius:var(--radius);font-weight:700;text-decoration:none;transition:all .3s}
+    .cta:hover{background:#b30000;}
+
+    section{max-width:1200px;margin:80px auto;padding:0 24px;}
+    h2{text-align:center;font-size:32px;margin-bottom:32px;}
+
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;}
+    .card{background:white;padding:24px;border-radius:var(--radius);box-shadow:0 4px 16px rgba(0,0,0,0.06);text-align:center;transition:transform .3s,box-shadow .3s}
+    .card:hover{transform:translateY(-6px);box-shadow:0 8px 20px rgba(0,0,0,0.1)}
+    .card h3{margin:16px 0 8px;}
+    .card p{color:var(--muted)}
+
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+    .plan{background:white;padding:24px;border-radius:var(--radius);text-align:center;box-shadow:0 4px 12px rgba(0,0,0,0.05);}
+    .plan.featured{border:2px solid var(--primary);}
+    .price{font-size:28px;font-weight:700;color:var(--primary);margin:12px 0;}
+
+    .contact{display:grid;grid-template-columns:1fr 400px;gap:24px;}
+    form{display:flex;flex-direction:column;gap:12px;}
+    input,textarea,select{padding:12px 16px;border-radius:var(--radius);border:1px solid #e5e7eb;font-size:15px;}
+    button{background:var(--primary);color:white;border:none;padding:14px;border-radius:var(--radius);font-weight:700;cursor:pointer;transition:.3s;}
+    button:hover{background:#b30000;}
+
+    footer{margin-top:80px;background:var(--dark);color:white;padding:32px 24px;text-align:center;font-size:14px;}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr;text-align:center;}
+      .contact{grid-template-columns:1fr;}
+      nav{display:none;}
+    }
+  </style>
+</head>
+
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+	webhookUrl: 'https://causatively-postxiphoid-sharron.ngrok-free.dev/webhook/dd67ba4e-05e1-4bc7-92b6-19f9def03db3/chat',
+	webhookConfig: {
+		method: 'POST',
+		headers: {}
+	},
+	target: '#n8n-chat',
+	mode: 'window',
+	chatInputKey: 'chatInput',
+	chatSessionKey: 'sessionId',
+	loadPreviousSession: true,
+	metadata: {},
+	showWelcomeScreen: false,
+	defaultLanguage: 'en',
+	initialMessages: [
+		'Hola, Como estas! 👋',
+		'Mi nombre es Rafael. Como te puedo ayudar hoy?'
+	],
+	i18n: {
+		en: {
+			title: 'Bienvenido! 👋',
+			subtitle: "Nuestro servicio es 24/7.",
+			footer: '',
+			getStarted: 'Nueva conversacion',
+			inputPlaceholder: 'Type your question..',
+		},
+	},
+	enableStreaming: false,
+});
+</script>
+
+<body>
+  <header>
+    <div class="navbar">
+      <div class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/1/14/Claro_logo.svg" alt="Claro" width="40"><span>Claro Colombia</span></div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#planes">Planes</a>
+        <a href="#empresas">Empresas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Conéctate al futuro con Claro Colombia</h1>
+      <p>Soluciones integrales en telecomunicaciones: Internet de fibra óptica, telefonía móvil, televisión digital y servicios empresariales.</p>
+      <a href="#planes" class="cta">Explorar planes</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1605902711622-cfb43c4437b5?auto=format&fit=crop&w=900&q=80" alt="Conectividad"/>
+  </section>
+
+  <section id="servicios">
+    <h2>Servicios destacados</h2>
+    <div class="features">
+      <div class="card"><h3>Internet Hogar</h3><p>Conexiones de fibra hasta 500 Mbps con Wi-Fi 6 incluido.</p></div>
+      <div class="card"><h3>Móvil</h3><p>Planes pospago y prepago con cobertura 4G y 5G nacional.</p></div>
+      <div class="card"><h3>Televisión</h3><p>Entretenimiento HD con acceso a Claro Video y más.</p></div>
+      <div class="card"><h3>Empresas</h3><p>Soluciones tecnológicas y comunicaciones seguras para tu negocio.</p></div>
+    </div>
+  </section>
+
+  <section id="planes">
+    <h2>Planes recomendados</h2>
+    <div class="plans">
+      <div class="plan"><h3>Hogar Básico</h3><div class="price">$59.900 / mes</div><p>Internet de alta velocidad ideal para tu familia.</p><a class="cta" href="#contacto">Contratar</a></div>
+      <div class="plan featured"><h3>Hogar Premium</h3><div class="price">$109.900 / mes</div><p>Fibra óptica hasta 300 Mbps + TV y llamadas ilimitadas.</p><a class="cta" href="#contacto">Contratar</a></div>
+      <div class="plan"><h3>Empresas Plus</h3><div class="price">Desde $199.900 / mes</div><p>Soluciones de conectividad y seguridad con soporte dedicado.</p><a class="cta" href="#contacto">Solicitar cotización</a></div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <div class="contact">
+      <form>
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <select required>
+          <option value="">Selecciona un servicio</option>
+          <option>Internet Hogar</option>
+          <option>Móvil</option>
+          <option>Televisión</option>
+          <option>Empresas</option>
+        </select>
+        <textarea rows="4" placeholder="Tu mensaje" required></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+      <div class="card" style="text-align:left;">
+        <h3>Oficinas principales</h3>
+        <p>Bogotá, Medellín, Cali y Barranquilla</p>
+        <p><strong>Tel:</strong> 01-8000-CLARO</p>
+        <p><strong>Email:</strong> soporte@claro.com.co</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Claro Colombia — Todos los derechos reservados.
+  </footer>
+</body>
+</html>
